@@ -1,0 +1,3 @@
+method,k,silhouette,normalized_cut_on_30_neighbor_graph,smallest_group
+KMeans,4,0.442367199786979,0.10527648147384097,1649
+Spectral,4,0.41522828718846727,0.009370289016796634,662

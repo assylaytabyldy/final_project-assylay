@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "rows": 12330,
+    "columns": 18,
+    "missing_cells": 0,
+    "identical_rows_after_first": 125,
+    "purchases": 1908,
+    "purchase_rate": 0.15474452554744525,
+    "positive_count_zero_duration": {
+      "Administrative": 135,
+      "Informational": 226,
+      "ProductRelated": 717
+    },
+    "row_policy": "All sessions retained; identical aggregate records may be separate visits."
+  },
+  "features": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration"
+  ],
+  "preprocessing": "log1p followed by StandardScaler, fitted on all sessions for descriptive analysis",
+  "selected_clusters": {
+    "KMeans": 4,
+    "GMM": 10
+  },
+  "selected_gmm_components": 10,
+  "mean_seed_stability_ari": {
+    "GMM": 0.9094434507472984,
+    "KMeans": 0.999781657664078
+  },
+  "between_method_ari": 0.4408138283817904,
+  "gmm_fraction_max_membership_below_0_8": 0.24144363341443634,
+  "max_k_examined": 10,
+  "data_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.9.1",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5"
+  }
+}

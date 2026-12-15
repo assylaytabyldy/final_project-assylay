@@ -1,0 +1,5 @@
+neighbors,connected_components,smallest_component,undirected_edges
+15,1,12330,117633
+30,1,12330,233915
+60,1,12330,468570
+120,1,12330,941111

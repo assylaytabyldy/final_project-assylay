@@ -1,0 +1,70 @@
+{
+  "rows": 12330,
+  "features": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration"
+  ],
+  "preparation": "log1p then StandardScaler",
+  "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "python": "3.12.14",
+  "sklearn": "1.9.1",
+  "primary": {
+    "perplexity": 30,
+    "seed": 42
+  },
+  "parameters": {
+    "init": "random",
+    "learning_rate": "auto",
+    "max_iter": 1500,
+    "early_exaggeration": 12,
+    "method": "barnes_hut",
+    "angle": 0.5,
+    "metric": "euclidean",
+    "n_jobs": 1,
+    "numerical_threads": 1
+  },
+  "runs": [
+    {
+      "perplexity": 30,
+      "seed": 42,
+      "kl_divergence": 0.9311597943305969,
+      "iterations": 1499
+    },
+    {
+      "perplexity": 10,
+      "seed": 42,
+      "kl_divergence": 0.9839154481887817,
+      "iterations": 1499
+    },
+    {
+      "perplexity": 50,
+      "seed": 42,
+      "kl_divergence": 0.8895053267478943,
+      "iterations": 1499
+    },
+    {
+      "perplexity": 30,
+      "seed": 7,
+      "kl_divergence": 0.9549857974052429,
+      "iterations": 1499
+    }
+  ],
+  "note": "Exploration only. No cluster labels or outcomes enter fitting. Primary settings are fixed in advance. KL is a diagnostic, not a model ranking.",
+  "cluster_overlay": {
+    "method": "KMeans",
+    "k": 4,
+    "n_init": 20,
+    "seed": 42,
+    "fit_space": "six log1p and standardised browsing features",
+    "counts": [
+      4086,
+      2194,
+      1649,
+      4401
+    ]
+  }
+}

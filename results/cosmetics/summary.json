@@ -1,0 +1,35 @@
+{
+  "sessions": 18328,
+  "purchases": 481,
+  "purchase_rate": 0.02624399825403754,
+  "features": [
+    "product_views",
+    "distinct_products",
+    "view_span_seconds"
+  ],
+  "data_sha256": "7f4bcf5ec2528e345e902650074d40e2e4daa09c5e82ce53a36b01175a4396bb",
+  "selected_clusters": {
+    "KMeans": 3,
+    "GMM": 6
+  },
+  "wider_selected_clusters": {
+    "KMeans": 8,
+    "GMM": 10
+  },
+  "mean_seed_ari": {
+    "GMM": 0.984527967325376,
+    "KMeans": 0.9999241992318216
+  },
+  "mean_subsample_ari": {
+    "GMM": 0.9782569454547281,
+    "KMeans": 0.9989710773292636
+  },
+  "without_log_ari": {
+    "KMeans": 0.11149484573144006,
+    "GMM": 0.973212754567839
+  },
+  "between_method_ari": 0.9359457856988195,
+  "single_view_fraction": 0.7628764731558272,
+  "zero_span_fraction": 0.7628764731558272,
+  "interpretation": "Independent descriptive replication with different features and refitted models, not external validation of a trained UCI model. Outcome excluded from selection, transformation and fitting. Intervals condition on fixed clusters; distinct tracked IDs may not imply independent people."
+}

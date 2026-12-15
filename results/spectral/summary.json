@@ -1,0 +1,45 @@
+{
+  "features": [
+    "Administrative",
+    "Administrative_Duration",
+    "Informational",
+    "Informational_Duration",
+    "ProductRelated",
+    "ProductRelated_Duration"
+  ],
+  "data_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "sessions": 12330,
+  "primary_neighbors": 30,
+  "neighbor_settings": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "selected_k": 4,
+  "wider_selected_k": 4,
+  "selected_silhouette": 0.41522828718846727,
+  "mean_seed_ari": 1.0,
+  "mean_subsample_ari_on_sampled_rows": {
+    "GMM": 0.9669670436865097,
+    "KMeans": 0.9962913189621909,
+    "Spectral": 0.9425768890152086
+  },
+  "successful_subsample_fits": {
+    "GMM": 10,
+    "KMeans": 10,
+    "Spectral": 7
+  },
+  "without_log_ari": 0.3996377794721291,
+  "without_log_graph_components": 1,
+  "selected_k_by_neighbors": {
+    "15": 5,
+    "30": 4,
+    "60": 4,
+    "120": 5
+  },
+  "fixed_four_ari": 0.6995941280277667,
+  "method": "SpectralClustering on symmetrised k-nearest-neighbor connectivity, excluding self; 0.5 weight for a one-way edge, 1 for mutual edges. Normalised Laplacian, ARPACK tolerance 1e-6, k-means assignment with 20 initialisations, seed 42.",
+  "selection": "Primary neighborhood 30; select 2-6 by fixed-sample input-space silhouette, check up to 10. Other neighborhoods 15/60/120 are sensitivity checks, not outcome-based tuning.",
+  "caution": "Silhouette favours compact groups. Normalised cut is a graph-fit diagnostic, not purchase accuracy, and must not be used to compare different graphs. Subsample ARI uses only matching sampled rows because spectral clustering has no out-of-sample predict. Disconnected subsample graphs are reported as unavailable, not included in the conditional mean stability; count failures alongside this mean. Purchase intervals condition on fixed groups."
+}

@@ -1,0 +1,24 @@
+{
+  "subsampling": {
+    "GMM": {
+      "min": 0.9219592830539061,
+      "mean": 0.9669847660696878,
+      "max": 0.9925135460448609
+    },
+    "KMeans": {
+      "min": 0.9869445874323608,
+      "mean": 0.996084023617884,
+      "max": 0.998308543369261
+    }
+  },
+  "sessions_after_predictor_deduplication": 12205,
+  "silhouette_winner_by_sample_seed": {
+    "7": 4,
+    "19": 4,
+    "31": 4,
+    "42": 4,
+    "83": 4
+  },
+  "interval_method": "95% Wilson, conditional on fixed partition; not simultaneous or post-selection intervals",
+  "scope": "Fixed selected counts; subsample preprocessing is refitted; all sessions used for assignment comparison."
+}

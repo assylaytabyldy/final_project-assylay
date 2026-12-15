@@ -1,0 +1,8 @@
+method,setting,training_sessions,ari_against_primary
+KMeans,standardisation_without_log,12330,0.14962550592813856
+KMeans,repeated_predictor_rows_removed,12205,0.9613329661890515
+GMM,standardisation_without_log,12330,0.6202703540252177
+GMM,repeated_predictor_rows_removed,12205,0.9424650118565882
+GMM,reg_covar=1e-06,12330,0.6386037415707507
+GMM,reg_covar=0.0001,12330,1.0
+GMM,reg_covar=0.01,12330,0.640104632453418

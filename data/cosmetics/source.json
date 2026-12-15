@@ -1,0 +1,33 @@
+{
+  "observed_sessions_for_sampled_users": 44675,
+  "sessions_with_views": 42225,
+  "eligible_sessions": 39440,
+  "selected_sessions": 18328,
+  "source_url": "https://data.rees46.com/datasets/cosmetics/2019-Oct.csv.gz",
+  "dataset_page": "https://www.kaggle.com/datasets/mkechinov/ecommerce-events-history-in-cosmetics-shop",
+  "raw_sha256": "c6b2c2871f8b800157e173cfeedd146483305c7d8a4e6d3395fb88aeff767d16",
+  "derived_sha256": "7f4bcf5ec2528e345e902650074d40e2e4daa09c5e82ce53a36b01175a4396bb",
+  "raw_rows": 4102283,
+  "raw_distinct_users": 399664,
+  "missing_user_rows": 0,
+  "missing_key_rows": 637,
+  "raw_event_counts": {
+    "view": 1862164,
+    "cart": 1232385,
+    "remove_from_cart": 762110,
+    "purchase": 245624
+  },
+  "sampled_users": 20000,
+  "sampled_users_event_rows": 202793,
+  "seed": 42,
+  "purchases": 481,
+  "purchase_rate": 0.02624399825403754,
+  "features": [
+    "product_views",
+    "distinct_products",
+    "view_span_seconds"
+  ],
+  "policy": "Sample 20,000 distinct users uniformly with seed 42; retain one eligible session per user by SHA-256 rank. Eligibility: at least one view; all observed events within October 2-30 UTC. Purchase outcome never determines selection. Exact duplicate events retained because no event ID is available.",
+  "timing": "View span is last minus first product-view timestamp, not dwell time. Full-session description, including any views after purchasing.",
+  "attribution": "REES46 Marketing Platform; Mikhail Kechinov, eCommerce Events History in Cosmetics Shop, Kaggle. See data/cosmetics/README.md."
+}
