@@ -1,0 +1,2 @@
+# Install the exact package versions used for the submitted results.
+-r requirements-lock.txt

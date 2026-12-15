@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
+results/**/session_assignments.csv
+rerun_results/
+data/cosmetics/raw/
+*.csv.gz
+
+# Report, presentation and Overleaf exports are submitted separately.
+output/
+results/final_report.md
+
+# Unused generated design assets are not analysis results.
+generated_images/

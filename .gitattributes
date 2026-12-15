@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Keep original dataset bytes on every operating system for checksum verification.
+"data/Original dataset/*.csv" -text whitespace=cr-at-eol
