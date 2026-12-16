@@ -83,8 +83,8 @@ def run_verification(out):
         if spectral[key] != expected[key]:
             raise AssertionError(f'Spectral result mismatch: {key}')
     total = sum(len(names) for names in checks.values())
-    if total != 28:
-        raise AssertionError(f'Expected 28 result tables, compared {total}.')
+    if total != 31:
+        raise AssertionError(f'Expected 31 result tables, compared {total}.')
     return total
 
 

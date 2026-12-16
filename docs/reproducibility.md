@@ -26,7 +26,7 @@ This creates a separate environment and installs the recorded package versions. 
 python -m src.reproduce
 ```
 
-The command checks the data and package versions, runs the tests, repeats the UCI, cosmetics and spectral analyses, and compares **28 result tables** with the saved results. It also checks selected group counts.
+The command checks the data and package versions, runs the tests, repeats the UCI, cosmetics and spectral analyses, and compares **31 result tables** with the saved results. It also checks selected group counts.
 
 Verification writes fresh outputs to a temporary folder and removes it when the command finishes. Saved reference results in `results` remain unchanged. No checkpoint or status files are created.
 
@@ -54,7 +54,7 @@ Charts may differ in fonts or pixels. Numerical checks use relative tolerance **
 
 **Repeated fits** use seeds 42, 7, 19, 31 and 83. Sample checks use ten 80% samples with seeds 100-109. Preparation is refitted within each sample, group counts stay fixed, and assignments are compared on all original rows. Model fitting uses one numerical-library thread.
 
-**Sensitivity checks** remove the log transformation in both studies. UCI also checks five silhouette samples, removal of repeated predictor rows, and GMM regularisation of 0.000001, 0.0001 and 0.01. Purchase-rate intervals use the 95% Wilson method with fitted groups held fixed.
+**Sensitivity checks** remove the log transformation in both studies. UCI also checks five silhouette samples, removal of repeated predictor rows, and GMM regularisation of 0.000001, 0.0001 and 0.01. The UCI evaluation also compares four representations at fixed group counts: all six logged inputs, all six without logs, logged counts only, and logged durations only. It records ARI, purchase rates, original-unit medians and assignment overlaps. Purchase-rate intervals use the 95% Wilson method with fitted groups held fixed.
 
 ## Spectral clustering settings
 
@@ -105,7 +105,7 @@ The [cosmetics data guide](../data/cosmetics/README.md#source-and-use) credits t
 python -m src.tsne --output rerun_results/tsne
 ```
 
-This separate command recreates the exploratory maps without changing the reference images in `results/tsne`. Use `python -m src.tsne` to regenerate those reference images. The main 28-table clustering verification does not run or verify this optional visualisation.
+This separate command recreates the exploratory maps without changing the reference images in `results/tsne`. Use `python -m src.tsne` to regenerate those reference images. The main 31-table clustering verification does not run or verify this optional visualisation.
 
 All 12,330 UCI visits enter the map through the same six log-transformed and standardised browsing features. Revenue, PageValues and clustering assignments do not enter fitting. No outcome balancing or oversampling is used.
 
@@ -126,6 +126,9 @@ To regenerate a specific set of reference results, run the relevant command from
 | `python -m src.evaluation` | UCI robustness checks and purchase intervals |
 | `python -m src.spectral` | Spectral comparison |
 | `python -m src.cosmetics` | Cosmetics analysis |
+| `python -m src.report_review` | Final report figures, transformation search and matched-sample graph checks |
+
+The report command reads the saved result tables and t-SNE coordinates. It writes its figures, `transformation_search.csv` and `diagnostics.json` to `rerun_results/report/`. The 31-table verification covers the main clustering analyses. The report command regenerates the additional checks separately.
 
 Written interpretations are snapshots of the saved analysis. Review them whenever data or model settings change.
 

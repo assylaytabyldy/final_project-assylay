@@ -37,6 +37,10 @@ For GMM, **13.93% of visits** have a highest membership probability below 0.8. T
 
 Mean agreement after refitting on ten 80% samples is **0.9961 for K-means** and **0.9670 for GMM**, using all original rows for comparison. However, removing the log transformation reduces K-means agreement to **0.1496**. GMM also changes with covariance regularisation.
 
+Removing logs merges nearly all visits from the short and mainly-product groups into a single group of 9,200 visits (74.6% of all visits), with a purchase rate of 12.43%. The smallest unlogged group contains 315 visits, with a median of 193 product pages and a purchase rate of 32.70%. The [assignment overlap](robustness/figures/representation_transitions.png) shows which visits move together.
+
+The [feature comparison](robustness/tables/representation_comparison.csv) also compares counts-only and durations-only inputs. Relative to the six logged features, the K-means ARIs are 0.5446 and 0.8431, respectively, while GMM gives 0.7000 and 0.6524. These checks hold the group counts fixed and describe the same original visits.
+
 The key distinction is **repeatability under one setup versus sensitivity to the setup itself**. The [results guide](../../docs/interpretation.md) explains the charts, and the supporting tables below provide the detailed evaluation.
 
 ## What spectral clustering adds

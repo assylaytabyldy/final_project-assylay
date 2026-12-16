@@ -44,6 +44,8 @@ The [stability chart](../results/uci/robustness/figures/subsampling_stability.pn
 
 The main UCI check gives mean ARI **0.996 for K-means** and **0.967 for GMM**. Removing the log transformation reduces K-means agreement to **0.150**. GMM also changes when covariance regularisation, a setting that prevents extremely narrow components, changes.
 
+The [assignment overlap](../results/uci/robustness/figures/representation_transitions.png) shows where the original K-means visits move when the log transformation is removed. Each row gives percentages within an original group. The two lowest-rate primary groups almost entirely merge into the same unlogged group. The [representation profiles](../results/uci/robustness/tables/representation_profiles.csv) show the resulting group sizes, purchase rates and medians in the original units.
+
 GMM favours six components when six is the maximum and ten when ten is the maximum. There is no settled count. Extra components can describe concentrations of zeros without identifying real shopper intentions.
 
 **Repeating well under one setup does not mean the setup is universally correct.** These checks measure consistency, not purchase-prediction accuracy.

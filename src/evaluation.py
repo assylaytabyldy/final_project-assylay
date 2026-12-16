@@ -24,8 +24,11 @@ def wilson_interval(successes, total, z=1.959963984540054):
     return max(0.0, centre-radius), min(1.0, centre+radius)
 
 
-def fitted_predictions(template, train, target, transform='log1p', **settings):
-    train_values, target_values = train[FEATURES], target[FEATURES]
+def fitted_predictions(template, train, target, transform='log1p', features=None, **settings):
+    features = FEATURES if features is None else features
+    if not features or not set(features).issubset(FEATURES):
+        raise ValueError('Representation features must come from the six browsing measures.')
+    train_values, target_values = train[features], target[features]
     if transform == 'log1p':
         train_values, target_values = np.log1p(train_values), np.log1p(target_values)
     scaler = StandardScaler().fit(train_values)
@@ -33,6 +36,47 @@ def fitted_predictions(template, train, target, transform='log1p', **settings):
     if hasattr(model, 'converged_') and not model.converged_:
         raise RuntimeError('A robustness GMM did not converge.')
     return model.predict(scaler.transform(target_values))
+
+
+def compare_representations(df, selected, reference, without_log):
+    """Compare fixed-count fits and describe their groups in the original units."""
+    feature_sets = {
+        'counts_only': [feature for feature in FEATURES if not feature.endswith('_Duration')],
+        'durations_only': [feature for feature in FEATURES if feature.endswith('_Duration')],
+    }
+    agreements, profiles, transitions = [], [], []
+    for name, model in selected.items():
+        assignments = {'all_log': reference[name], 'all_no_log': without_log[name]}
+        for setting, features in feature_sets.items():
+            assignments[setting] = fitted_predictions(model, df, df, features=features)
+
+        for setting, labels in assignments.items():
+            profile = cluster_summary(df, labels).reset_index()
+            profile.insert(0, 'representation', setting)
+            profile.insert(0, 'method', name)
+            intervals = [wilson_interval(row.purchases, row.sessions)
+                         for row in profile.itertuples(index=False)]
+            profile['lower_95'], profile['upper_95'] = np.array(intervals).T
+            profiles.append(profile)
+            agreements.append({
+                'method': name, 'representation': setting,
+                'groups': len(profile),
+                'ari_against_primary': adjusted_rand_score(reference[name], labels),
+                'largest_group_share': profile.sessions.max() / len(df),
+                'min_purchase_rate': profile.purchase_rate.min(),
+                'max_purchase_rate': profile.purchase_rate.max(),
+            })
+            overlap = pd.crosstab(reference[name], labels).rename_axis(
+                index='primary_cluster', columns='alternative_cluster')
+            counts = overlap.stack().rename('sessions').reset_index()
+            counts['share_of_primary'] = counts.sessions / counts.groupby(
+                'primary_cluster').sessions.transform('sum')
+            counts.insert(0, 'representation', setting)
+            counts.insert(0, 'method', name)
+            transitions.append(counts)
+
+    return pd.DataFrame(agreements), pd.concat(profiles, ignore_index=True), pd.concat(
+        transitions, ignore_index=True)
 
 
 def run_evaluation(data_path=None, output_dir=None):
@@ -62,11 +106,14 @@ def run_evaluation(data_path=None, output_dir=None):
         # Keep cluster counts fixed to isolate sensitivity to these choices.
         # Deduplicate on observed inputs/metadata, never on the purchase outcome.
         unique = df.loc[~df.drop(columns='Revenue').duplicated()]
+        without_log = {}
         for name, model in selected.items():
             for setting, training, transform in [
                 ('standardisation_without_log', df, 'none'),
                 ('repeated_predictor_rows_removed', unique, 'log1p')]:
                 labels = fitted_predictions(model, training, df, transform)
+                if transform == 'none':
+                    without_log[name] = labels
                 sensitivity.append({'method': name, 'setting': setting, 'training_sessions': len(training),
                                     'ari_against_primary': adjusted_rand_score(reference[name], labels)})
         for regularisation in [1e-6, 1e-4, 1e-2]:
@@ -74,12 +121,17 @@ def run_evaluation(data_path=None, output_dir=None):
             sensitivity.append({'method': 'GMM', 'setting': f'reg_covar={regularisation:g}',
                                 'training_sessions': len(df),
                                 'ari_against_primary': adjusted_rand_score(reference['GMM'], labels)})
+        agreements, representation_profiles, transitions = compare_representations(
+            df, selected, reference, without_log)
     subsamples = pd.DataFrame(subsamples)
     silhouette_samples = pd.DataFrame(silhouette_samples)
     silhouette_samples.to_csv(out / 'tables/silhouette_samples.csv', index=False)
     sensitivity = pd.DataFrame(sensitivity)
     subsamples.to_csv(out / 'tables/subsampling.csv', index=False)
     sensitivity.to_csv(out / 'tables/sensitivity.csv', index=False)
+    agreements.to_csv(out / 'tables/representation_comparison.csv', index=False)
+    representation_profiles.to_csv(out / 'tables/representation_profiles.csv', index=False)
+    transitions.to_csv(out / 'tables/representation_transitions.csv', index=False)
     intervals = []
     for name, labels in reference.items():
         profile = cluster_summary(df, labels)
@@ -126,6 +178,24 @@ def run_evaluation(data_path=None, output_dir=None):
            title='Ten refits on 80% samples\nAll sessions reassigned for comparison; bars show means')
     ax.grid(axis='y', alpha=.2)
     save_figure(fig, out / 'figures/subsampling_stability.png')
+
+    # Cluster IDs are arbitrary; the overlap matrix compares the same visits directly.
+    overlap = transitions.loc[
+        (transitions.method == 'KMeans') & (transitions.representation == 'all_no_log')]
+    matrix = overlap.pivot(index='primary_cluster', columns='alternative_cluster',
+                           values='share_of_primary')
+    fig, ax = plt.subplots(figsize=(7.4, 4.8))
+    image = ax.imshow(100 * matrix.to_numpy(), cmap='Blues', vmin=0, vmax=100)
+    for i, row in enumerate(matrix.to_numpy()):
+        for j, share in enumerate(row):
+            ax.text(j, i, f'{100*share:.1f}%', ha='center', va='center',
+                    color='white' if share > .55 else '#1a2c3b')
+    ax.set(xticks=range(len(matrix.columns)), xticklabels=matrix.columns,
+           yticks=range(len(matrix.index)), yticklabels=matrix.index,
+           xlabel='Group without log transformation', ylabel='Group with log transformation',
+           title='Where do the original K-means visits move?')
+    fig.colorbar(image, ax=ax, label='Share of original group (%)')
+    save_figure(fig, out / 'figures/representation_transitions.png')
     summary = {
         'subsampling': subsamples.groupby('method').ari_against_full_data.agg(['min', 'mean', 'max']).to_dict('index'),
         'sessions_after_predictor_deduplication': len(unique),

@@ -22,7 +22,7 @@ The main study uses **12,330 UCI sessions**. A separate study repeats the K-mean
 
 **Browsing groups have different purchase rates.** In the UCI K-means analysis, rates range from **2.91% to 23.84%**. The cosmetics study finds a similar association, although its groups and sampling rules differ.
 
-**Modelling choices matter.** K-means favours four UCI groups under the selected preparation, but removing the log transformation substantially changes the assignments. GMM's preferred count increases when its search range expands.
+**Modelling choices matter.** K-means favours four UCI groups under the selected preparation, but removing the log transformation combines 74.6% of visits into one group. Counts-only and durations-only fits also change the group assignments. GMM's preferred count increases when its search range expands.
 
 **There is no universal winner.** Spectral clustering also selects four UCI groups at its primary setting, but they differ from K-means. K-means has higher silhouette; spectral clustering separates its similarity network better. Three of ten spectral sample networks become disconnected.
 
@@ -41,7 +41,7 @@ python -m src.reproduce
 
 If the environment is already installed and active, run only the last command. The recorded environment was Python 3.12.14 on macOS; Windows and Linux have not been tested.
 
-The command checks the input files, runs the tests, repeats the analyses and compares **28 result tables** with the saved results. A successful check prints **PASS**. Verification uses a temporary folder that is removed when the command finishes. The reference results in `results` remain unchanged; no checkpoint files are saved.
+The command checks the input files, runs the tests, repeats the analyses and compares **31 result tables** with the saved results. A successful check prints **PASS**. Verification uses a temporary folder that is removed when the command finishes. The reference results in `results` remain unchanged; no checkpoint files are saved.
 
 The included data allows analysis without another download after package installation. Exact settings, optional commands and troubleshooting guidance are in the [reproducibility guide](docs/reproducibility.md).
 
@@ -49,7 +49,7 @@ The included data allows analysis without another download after package install
 
 The [browsing map](results/tsne/figures/browsing_map.png) shows the same visits coloured by each of the six browsing features. The [purchase map](results/tsne/figures/purchase_map.png) adds purchase outcomes afterwards. These are exploratory views, not comparisons of clustering performance.
 
-Run `python -m src.tsne` to regenerate the maps. The [settings comparison](results/tsne/figures/settings_check.png) shows how the layout changes with perplexity and random initialisation. PNG images and exportable PDF figures are saved in `results/tsne/figures`. This optional visualisation has its own command and is not part of the 28-table clustering verification.
+Run `python -m src.tsne` to regenerate the maps. The [settings comparison](results/tsne/figures/settings_check.png) shows how the layout changes with perplexity and random initialisation. PNG images and exportable PDF figures are saved in `results/tsne/figures`. This optional visualisation has its own command and is not part of the 31-table clustering verification.
 
 The [four-colour K-means map](results/tsne/figures/kmeans_groups.png) illustrates the existing browsing groups on the same t-SNE coordinates. To redraw saved maps without recomputing t-SNE, run `python -m src.tsne --plots-only`.
 
@@ -82,7 +82,7 @@ Code and drafting were prepared with AI assistance. The author should review the
 
 [3] Sakar, C. O., Polat, S. O., Katircioglu, M., and Kastro, Y. (2019). Real-time prediction of online shoppers' purchasing intention using multilayer perceptron and LSTM recurrent neural networks. Neural Computing and Applications, 31, 6893-6908. [Article DOI](https://doi.org/10.1007/s00521-018-3523-0).
 
-[4] Jiang, Q. (2025). Purchase intention analysis of online shoppers based on machine learning and K-means clustering. Proceedings of ICDSE, 259-264. [Paper DOI](https://doi.org/10.5220/0013686100004670).
+[4] Jiang, Q. (2025). Purchase intention analysis of online shoppers based on machine learning and K-means clustering. Proceedings of ICDSE, 259-264. [Paper DOI](https://doi.org/10.5220/001368610004670).
 
 [5] scikit-learn documentation. [Clustering](https://scikit-learn.org/stable/modules/clustering.html).
 
